@@ -70,7 +70,7 @@ const authLimiter = rateLimit({
 });
 
 app.use('/api/', limiter);
-app.use('/api/auth/', authLimiter);
+app.use('/api/auth', authLimiter);
 
 // Body parsing
 app.use(express.json({ limit: '10kb' }));
@@ -91,7 +91,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Routes
-app.use('/api/auth', authRoutes);
+app.use('/api/auth/login', authRoutes);
 app.use('/api/users', userRoutes);
 
 // 404 handler
