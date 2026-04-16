@@ -91,7 +91,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Routes
-app.use('/api/auth/login', authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 
 // 404 handler
